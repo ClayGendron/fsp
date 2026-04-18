@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fsp-py"
+version = "0.0.1"
+description = "File System Protocol — an MCP server exposing file system operations for a Plan 9–style mountable agent environment."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Clay Gendron" },
+]
+keywords = ["mcp", "file-system", "plan9", "agent", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = [
+    "mcp>=1.2",
+]
+
+[project.scripts]
+fsp = "fsp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/ClayGendron/fsp"
+Repository = "https://github.com/ClayGendron/fsp"
+Issues = "https://github.com/ClayGendron/fsp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fsp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/fsp",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
